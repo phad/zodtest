@@ -3,6 +3,7 @@ import * as z from "zod";
 const Folk = z.object({ 
   name: z.string(),
   age: z.number(),
+  email: z.email().optional(),
 });
 
 const FolkDoc = z.object({

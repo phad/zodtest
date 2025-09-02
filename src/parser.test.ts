@@ -8,12 +8,14 @@ describe("Parser", () => {
         "age": 31
     }, {
         "name": "Sarah",
-        "age": 19
+        "age": 19,
+        "email": "sarah@example.com"
     }]
 }
 `;
     test("it reads two folks", async () => {
       expect(numFolks(doc)).toEqual(2);
     });
+
   });
 });
