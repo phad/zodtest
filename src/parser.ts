@@ -4,14 +4,25 @@ const Folk = z.object({
   name: z.string(),
   age: z.number(),
   email: z.email().optional(),
+  height: z.float32().min(0.0).max(200.0),
+  hairColour: z.literal(["brown", "black", "blonde", "red", "grey"]),
 });
+
+export type Folk = z.infer<typeof Folk>;
 
 const FolkDoc = z.object({
     folk: z.array(Folk),
 });
 
-export function numFolks(docJSON: string): Number {
+export type FolkDoc = z.infer<typeof FolkDoc>;
+
+export function parseFolkDoc(docJSON: string): FolkDoc {
     const doc = JSON.parse(docJSON);
     const parsed = FolkDoc.parse(doc);
-    return parsed.folk.length;
+    return parsed;
+}
+
+export function numFolks(docJSON: string): Number {
+    return parseFolkDoc(docJSON).folk.length;
 };
+

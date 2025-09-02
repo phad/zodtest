@@ -1,1 +1,1 @@
-export { numFolks } from "./parser";
+export { numFolks, parseFolkDoc } from "./parser";
