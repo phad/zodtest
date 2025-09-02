@@ -3,6 +3,7 @@ import * as z from "zod";
 const Folk = z.object({ 
   name: z.string(),
   age: z.number(),
+  dateOfBirth: z.iso.date().optional(),
   email: z.email().optional(),
   height: z.float32().min(0.0).max(200.0),
   hairColour: z.literal(["brown", "black", "blonde", "red", "grey"]),
