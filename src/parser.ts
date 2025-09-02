@@ -1,18 +1,16 @@
-// TODO: this.
-//
+import * as z from "zod"; 
 
-const doc = `{
-    "folk":[{
-        "name": "Dave",
-        "age": 31
-    }, {
-        "name": "Sarah",
-        "age": 19
-    }]
-}
-`;
+const Folk = z.object({ 
+  name: z.string(),
+  age: z.number(),
+});
 
-export function readDoc(): Number {
-    const parsed = JSON.parse(doc);
+const FolkDoc = z.object({
+    folk: z.array(Folk),
+});
+
+export function numFolks(docJSON: string): Number {
+    const doc = JSON.parse(docJSON);
+    const parsed = FolkDoc.parse(doc);
     return parsed.folk.length;
 };
