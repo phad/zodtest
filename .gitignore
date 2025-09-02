@@ -1,0 +1,13 @@
+node_modules/
+dist/
+
+# Jest
+coverage/
+report.xml
+
+# VSCode
+.vscode/
+.DS_Store
+
+# IntelliJ IDEA
+.idea/
